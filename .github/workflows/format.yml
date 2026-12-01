@@ -1,50 +1,56 @@
 name: Format Files
-run-name: Format files using Oxfmt
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions: {}
 
+concurrency:
+  group: format-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   format:
-    name: Format Files
+    name: Format tracked files
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # Push formatter changes to main.
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Setup github-actions[bot] git config
         run: |
-          git config --local user.name "github-actions[bot]"
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Setup pnpm
-        uses: pnpm/setup@bf5bfae7d43e2b2b1191383f5005cd3fb69b848d # v2.0.2
+            git config --local user.name "github-actions[bot]"
+            git config --local user.email "github-actions[bot]@users.noreply.github.com"
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
           runtime: node@22
           install: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Format files
-        run: pnpm run format
+        run: pnpm format
       - name: Check for changes
         id: changes
         run: |
-          git add -A
-          if git diff --staged --quiet; then
-            echo "changes_exist=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          else
-            echo "changes_exist=true" >> "$GITHUB_OUTPUT"
-          fi
+            git add -A
+            if git diff --staged --quiet; then
+              echo "changes_exist=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            else
+              echo "changes_exist=true" >> "$GITHUB_OUTPUT"
+            fi
+      - name: Output if changes exist
+        env:
+            CHANGES_EXIST: ${{ steps.changes.outputs.changes_exist }}
+        run: echo "$CHANGES_EXIST"
       - name: Commit formatting changes via GitHub Actions, if changes exist
         if: steps.changes.outputs.changes_exist == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            GH_TOKEN: ${{ github.token }}
         run: |-
-          git commit -m "chore: format files via github actions"
-          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+            git commit -m "chore: format files via github actions"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
