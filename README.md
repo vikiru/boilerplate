@@ -10,8 +10,8 @@
  <a href="https://github.com/vikiru/boilerplate/blob/main/LICENSE">
   <img src="https://img.shields.io/badge/license-MIT-aqua" alt="MIT License Badge"/>
  </a>
- <a href="https://github.com/prettier/prettier">
-  <img src="https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=flat-square" alt="Code Style - Prettier"/>
+ <a href="https://oxc.rs/docs/guide/usage/formatter.html">
+  <img src="https://img.shields.io/badge/code_style-oxfmt-60a5fa?style=flat-square" alt="Code Style - Oxfmt"/>
  </a>
   <a href="https://github.com/vikiru/boilerplate/releases">
   <img src="https://img.shields.io/github/v/release/vikiru/boilerplate" alt="Release"/>
