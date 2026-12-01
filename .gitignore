@@ -1,11 +1,12 @@
+*.md
+plans
+todos.md
+
 .astro
 .docusaurus
 # clerk configuration (can include secrets)
 /.clerk/
 
-todos.md
-*.md
-plans
 dist
 build
 
@@ -181,8 +182,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules
@@ -196,3 +196,4 @@ skills-lock.json
 .iflow
 .qoder
 .roo
+.zvec-grep

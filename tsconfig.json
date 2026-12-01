@@ -15,15 +15,15 @@
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "react",
+    "jsx": "preserve",
     "forceConsistentCasingInFileNames": true,
     "paths": {
       "@/*": ["./src/*"]
     },
     "incremental": true,
-    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo"
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo",
+    "allowJs": true
   },
-  "include": ["src"],
+  "include": ["src", "*.config.mjs", "*.config.ts", ".releaserc.mjs"],
   "exclude": ["node_modules", "dist", ".output", ".vinxi", "drizzle"]
 }

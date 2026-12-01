@@ -2,11 +2,6 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "oxc", "node", "react", "jsx-a11y", "typescript", "import", "unicorn", "promise", "react-perf"],
   "jsPlugins": ["oxlint-tailwindcss"],
-  "settings": {
-    "tailwindcss": {
-      "entryPoint": "src/styles/app.css"
-    }
-  },
   "options": {
     "typeAware": false,
     "typeCheck": false
@@ -39,7 +34,12 @@
     "typescript/no-useless-default-assignment": "off",
     "typescript/restrict-template-expressions": "off",
     "no-unused-vars": "warn",
-    "no-console": ["warn", { "allow": ["warn", "error", "info"] }]
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error", "info"]
+      }
+    ]
   },
   "ignorePatterns": ["dist/**", ".output/**", ".vinxi/**", "node_modules/**", "drizzle/**", "**/routeTree.gen.ts"]
 }

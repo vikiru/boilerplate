@@ -20,9 +20,5 @@
       "unknown"
     ]
   },
-  "sortTailwindcss": {
-    "stylesheet": "./src/styles/app.css",
-    "functions": ["clsx", "cn", "cva"],
-    "preserveWhitespace": true
-  }
+  "ignorePatterns": [".github/", "pnpm-lock.yaml", "**/routeTree.gen.ts"]
 }
